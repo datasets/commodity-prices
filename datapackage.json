@@ -103,7 +103,6 @@
           },
           {
             "name": "Beef",
-
             "type": "number",
             "description": "Australian and New Zealand, US cents per pound"
           },
@@ -434,7 +433,6 @@
           },
           {
             "name": "Beef",
-
             "type": "number",
             "description": "Australian and New Zealand, US cents per pound"
           },
@@ -690,23 +688,37 @@
   "views": [
     {
       "specType": "simple",
-      "resources": ["commodity-prices-data"],
+      "resources": [
+        "commodity-prices-data"
+      ],
       "spec": {
         "title": "All Commodity Price Index (2005 Base, 1980-2016)",
         "type": "line",
         "group": "Date",
-        "series": ["All Commodity Price Index"]
+        "series": [
+          "All Commodity Price Index"
+        ]
       }
     },
     {
       "specType": "simple",
-      "resources": ["commodity-prices-data-v2"],
+      "resources": [
+        "commodity-prices-data-v2"
+      ],
       "spec": {
         "title": "All Commodity Price Index (2016 Base, Updated)",
         "type": "line",
         "group": "Date",
-        "series": ["All Commodity Price Index"]
+        "series": [
+          "All Commodity Price Index"
+        ]
       }
     }
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored"
 }
