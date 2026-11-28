@@ -9,7 +9,8 @@ import pandas as pd
 
 
 source = "http://www.imf.org/external/np/res/commod/External_Data.xls"
-source2 = "https://www.imf.org/-/media/Files/Research/CommodityPrices/Monthly/external-data.ashx"  # Your new source
+source2 = "https://www.imf.org/-/media/files/research/commodityprices/monthly/external-data.xlsx"
+USER_AGENT = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
 
 
 def setup():
@@ -22,7 +23,9 @@ def setup():
 
 def retrieve(source, filename):
     """Downloads xls data to archive directory"""
-    request.urlretrieve(source, f"archive/{filename}")
+    req = request.Request(source, headers={"User-Agent": USER_AGENT})
+    with request.urlopen(req) as resp, open(f"archive/{filename}", "wb") as out:
+        out.write(resp.read())
 
 
 def parse_period(value):
@@ -137,4 +140,4 @@ def process(data_src, archive_file, output_file):
 if __name__ == "__main__":
     setup()
     process(source, "external-data.xls", "commodity-prices.csv")
-    process(source2, "external-data-v2.xls", "commodity-prices_v2.csv")
+    process(source2, "external-data-v2.xlsx", "commodity-prices_v2.csv")
