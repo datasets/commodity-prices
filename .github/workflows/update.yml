@@ -36,6 +36,8 @@ jobs:
       working-directory: ./  # Set the working directory to the root of your repository
       run: make all  # Run the "all" target defined in your Makefile
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Commit files
       run: |
         git config --local user.email "action@github.com"
