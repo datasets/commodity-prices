@@ -1,6 +1,6 @@
 {
   "name": "commodity-prices",
-  "title": "Commodity prices",
+  "title": "Global Commodity Prices",
   "descriptions": "Monthly prices of most commodities from 1980 to 2016 years",
   "licenses": [
     {
@@ -687,30 +687,116 @@
   ],
   "views": [
     {
-      "specType": "simple",
-      "resources": [
-        "commodity-prices-data"
-      ],
+      "name": "all-commodities",
+      "title": "Commodity prices jumped in 2026 to twice their 2016 level",
+      "resourceName": "commodity-prices-data-v2",
+      "specType": "plot",
       "spec": {
-        "title": "All Commodity Price Index (2005 Base, 1980-2016)",
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "All Commodity Price Index"
-        ]
-      }
-    },
-    {
-      "specType": "simple",
-      "resources": [
-        "commodity-prices-data-v2"
-      ],
-      "spec": {
-        "title": "All Commodity Price Index (2016 Base, Updated)",
-        "type": "line",
-        "group": "Date",
-        "series": [
-          "All Commodity Price Index"
+        "dateFields": [
+          "Date"
+        ],
+        "height": 400,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "All-commodity price index (2016 = 100)",
+          "domain": [
+            0,
+            260
+          ]
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 100
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "1981-01-01",
+                "v": 100,
+                "label": "2016 average = 100"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -8
+          },
+          {
+            "type": "areaY",
+            "x": "Date",
+            "y": "All Commodity Price Index",
+            "y1": 0,
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false,
+            "filter": [
+              {
+                "field": "All Commodity Price Index",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "Date",
+            "y": "All Commodity Price Index",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "All Commodity Price Index",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "2022-08-01",
+                "v": 241.9,
+                "label": "2022 peak: 242"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -8,
+            "dy": -2
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "Date": "2026-08-01",
+                "v": 204.9,
+                "label": "Aug 2026: 205"
+              }
+            ],
+            "x": "Date",
+            "y": "v",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -22
+          }
         ]
       }
     }
@@ -720,5 +806,6 @@
     "refresh": "weekly",
     "workflow": ".github/workflows/update.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "description": "World commodity prices in August 2026 were about twice their 2016 level, up a quarter in a year and not far below their 2022 peak. Monthly prices and price indices for more than 50 commodities, from oil and wheat to copper and coffee, since 1980, from the International Monetary Fund."
 }
