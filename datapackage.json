@@ -369,317 +369,312 @@
           {
             "name": "All Commodity Price Index",
             "type": "number",
-            "description": "includes both Fuel and Non-Fuel Price Indices"
+            "description": "All Commodity Price Index, 2016 = 100, includes both Fuel and Non-Fuel Price Indices (IMF series PALLFNF)"
           },
           {
             "name": "Non-Fuel Price Index",
             "type": "number",
-            "description": "includes Food and Beverages and Industrial Inputs Price Indices"
+            "description": "Non-Fuel Price Index, 2016 = 100, includes Precious Metal, Food and Beverages and Industrial Inputs Price Indices (IMF series PNFUEL)"
           },
           {
             "name": "Food and Beverage Price Index",
             "type": "number",
-            "description": "includes Food and Beverage Price Indices"
+            "description": "Food and Beverage Price Index, 2016 = 100, includes Food and Beverage Price Indices (IMF series PFANDB)"
           },
           {
             "name": "Food Price Index",
             "type": "number",
-            "description": "includes Cereal, Vegetable Oils, Meat, Seafood, Sugar, Bananas, and Oranges Price Indices"
+            "description": "Food Price Index, 2016 = 100, includes Cereal, Vegetable Oils, Meat, Seafood, Sugar, and Other Food (Apple (non-citrus fruit), Bananas, Chana (legumes), Fishmeal, Groundnuts, Milk (dairy), Tomato (veg)) Price Indices (IMF series PFOOD)"
           },
           {
             "name": "Beverage Price Index",
             "type": "number",
-            "description": "includes Coffee, Tea, and Cocoa"
+            "description": "Beverage Price Index, 2016 = 100, includes Coffee, Tea, and Cocoa (IMF series PBEVE)"
           },
           {
             "name": "Industrial Inputs Price Index",
             "type": "number",
-            "description": "includes Agricultural Raw Materials and Metals Price Indices"
+            "description": "Industrial Inputs Price Index, 2016 = 100, includes Agricultural Raw Materials and Base Metals Price Indices (IMF series PINDU)"
           },
           {
             "name": "Agricultural Raw Materials Index",
             "type": "number",
-            "description": "includes Timber, Cotton, Wool, Rubber, and Hides Price Indices"
+            "description": "Agricultural Raw Materials Index, 2016 = 100, includes Timber, Cotton, Wool, Rubber, and Hides Price Indices (IMF series PRAWM)"
           },
           {
             "name": "Metals Price Index",
             "type": "number",
-            "description": "includes Copper, Aluminum, Iron Ore, Tin, Nickel, Zinc, Lead, and Uranium Price Indices"
+            "description": "Base Metals Price Index, 2016 = 100, includes Aluminum, Cobalt, Copper, Iron Ore, Lead, Molybdenum, Nickel, Tin, Uranium and Zinc Price Indices (IMF series PMETA)"
           },
           {
             "name": "Fuel Energy Index",
             "type": "number",
-            "description": "includes Crude oil (petroleum), Natural Gas, and Coal Price Indices"
+            "description": "Fuel (Energy) Index, 2016 = 100, includes Crude oil (petroleum), Natural Gas, Coal Price and Propane Indices (IMF series PNRG)"
           },
           {
             "name": "Crude Oil petroleum",
             "type": "number",
-            "description": "simple average of three spot prices Dated Brent, West Texas Intermediate and the Dubai Fateh"
+            "description": "Crude Oil (petroleum), Price index, 2016 = 100, simple average of three spot prices; Dated Brent, West Texas Intermediate, and the Dubai Fateh (IMF series POILAPSP)"
           },
           {
             "name": "Aluminum",
             "type": "number",
-            "description": "99.5% minimum purity, USD per metric ton"
+            "description": "Aluminum, 99.5% minimum purity, LME spot price, CIF UK ports, US$ per metric ton (IMF series PALUM)"
           },
           {
             "name": "Bananas",
             "type": "number",
-            "description": "Central American and Ecuador, USD per metric ton"
+            "description": "Bananas, Central American and Ecuador, FOB U.S. Ports, US$ per metric ton (IMF series PBANSOP)"
           },
           {
             "name": "Barley",
             "type": "number",
-            "description": "Canadian no.1 Western Barley, USD per metric ton"
+            "description": "Barley, Canadian no.1 Western Barley, spot price, US$ per metric ton (IMF series PBARL)"
           },
           {
             "name": "Beef",
             "type": "number",
-            "description": "Australian and New Zealand, US cents per pound"
+            "description": "Beef, Australian and New Zealand 85% lean fores, CIF U.S. import price, US cents per pound (IMF series PBEEF)"
           },
           {
             "name": "Coal",
             "type": "number",
-            "description": "Australian thermal coal, USD per metric ton"
+            "description": "Coal, Australian thermal coal, 12,000- btu/pound, less than 1% sulfur, 14% ash, FOB Newcastle/Port Kembla, US$ per metric ton (IMF series PCOALAU)"
           },
           {
             "name": "Cocoa beans",
             "type": "number",
-            "description": "International Cocoa Organization, USD per metric ton"
+            "description": "Cocoa beans, International Cocoa Organization cash price, CIF US and European ports, US$ per metric ton (IMF series PCOCO)"
           },
           {
             "name": "Coffee Other Mild Arabicas",
             "type": "number",
-            "description": "International Coffee Organization, US cents per pound"
+            "description": "Coffee, Other Mild Arabicas, International Coffee Organization New York cash price, ex-dock New York, US cents per pound (IMF series PCOFFOTM)"
           },
           {
             "name": "Coffee Robusta",
             "type": "number",
-            "description": "International Coffee Organization, US cents per pound"
+            "description": "Coffee, Robusta, International Coffee Organization New York cash price, ex-dock New York, US cents per pound (IMF series PCOFFROB)"
           },
           {
             "name": "Rapeseed oil",
             "type": "number",
-            "description": "Fob Rotterdam, USD per metric ton"
+            "description": "Rapeseed oil, crude, fob Rotterdam, US$ per metric ton (IMF series PROIL)"
           },
           {
             "name": "Copper",
             "type": "number",
-            "description": "Grade A cathode, USD per metric ton"
+            "description": "Copper, grade A cathode, LME spot price, CIF European ports, US$ per metric ton (IMF series PCOPP)"
           },
           {
             "name": "Cotton",
             "type": "number",
-            "description": "Cotton Outlook 'A Index', Middling 1-3/32 inch staple, CIF Liverpool, US cents per pound"
+            "description": "Cotton, Cotton Outlook 'A Index', Middling 1-3/32 inch staple, CIF Liverpool, US cents per pound (IMF series PCOTTIND)"
           },
           {
             "name": "Fishmeal",
             "type": "number",
-            "description": "Peru Fish meal/pellets, USD per metric ton"
+            "description": "Fishmeal, Peru Fish meal/pellets 65% protein, CIF, US$ per metric ton (IMF series PFSHMEAL)"
           },
           {
             "name": "Groundnuts peanuts",
             "type": "number",
-            "description": "40/50 (40 to 50 count per ounce), USD per metric ton"
+            "description": "Groundnuts (peanuts), 40/50 (40 to 50 count per ounce), cif Argentina, US$ per metric ton (IMF series PGNUTS)"
           },
           {
             "name": "Hides",
             "type": "number",
-            "description": "Heavy native US steers, US cents per pound"
+            "description": "Hides, Heavy native steers, over 53 pounds, wholesale dealer's price, US, Chicago, fob Shipping Point, US cents per pound (IMF series PHIDE)"
           },
           {
-            "name": "China import Iron Ore",
+            "name": "China import Iron Ore Fines 62% FE spot",
             "type": "number",
-            "description": "CFR Tianjin port, USD per metric ton"
+            "description": "China import Iron Ore Fines 62% FE spot (CFR Tianjin port), US dollars per metric ton (IMF series PIORECR)"
           },
           {
             "name": "Lamb",
             "type": "number",
-            "description": "Frozen carcass Smithfield London, US cents per pound"
+            "description": "Lamb, frozen carcass Smithfield London, US cents per pound (IMF series PLAMB)"
           },
           {
             "name": "Lead",
             "type": "number",
-            "description": "99.97% pure, USD per metric ton"
+            "description": "Lead, 99.97% pure, LME spot price, CIF European Ports, US$ per metric ton (IMF series PLEAD)"
           },
           {
-            "name": "LeadSoft Logs",
+            "name": "Soft Logs",
             "type": "number",
-            "description": "Average Export price from the U.S. for Douglas Fir, USD per cubic meter"
+            "description": "Soft Logs, Average Export price from the U.S. for Douglas Fir, US$ per cubic meter (IMF series PLOGORE)"
           },
           {
             "name": "Hard Logs",
             "type": "number",
-            "description": "Best quality Malaysian meranti, USD per cubic meter"
+            "description": "Hard Logs, Best quality Malaysian meranti, import price Japan, US$ per cubic meter (IMF series PLOGSK)"
           },
           {
             "name": "Maize corn",
             "type": "number",
-            "description": "FOB Gulf of Mexico, USD per metric ton"
+            "description": "Maize (corn), U.S. No.2 Yellow, FOB Gulf of Mexico, U.S. price, US$ per metric ton (IMF series PMAIZMT)"
           },
           {
-            "name": "Natural Gas - Russian Natural Gas border price in Germany",
+            "name": "Natural Gas - Netherlands TTF",
             "type": "number",
-            "description": "USD per Million Metric British Thermal Unit"
+            "description": "Natural Gas, Netherlands TTF Natural Gas Forward Day Ahead, US$ per Million Metric British Thermal Unit (IMF series PNGASEU)"
           },
           {
             "name": "Natural Gas - Indonesian Liquefied Natural Gas in Japan",
             "type": "number",
-            "description": "USD per Million Metric British Thermal Unit"
+            "description": "Natural Gas, Indonesian Liquefied Natural Gas in Japan, US$ per Million Metric British Thermal Unit (IMF series PNGASJP)"
           },
           {
             "name": "Natural Gas - Spot price at the Henry Hub terminal in Louisiana",
             "type": "number",
-            "description": "USD per Million Metric British Thermal Unit"
+            "description": "Natural Gas, Natural Gas spot price at the Henry Hub terminal in Louisiana, US$ per Million Metric British Thermal Unit (IMF series PNGASUS)"
           },
           {
             "name": "Nickel",
             "type": "number",
-            "description": "Melting grade USD per metric ton"
+            "description": "Nickel, melting grade, LME spot price, CIF European ports, US$ per metric ton (IMF series PNICK)"
           },
           {
             "name": "Crude Oil - petroleum-simple average of three spot prices",
             "type": "number",
-            "description": "Dated Brent, West Texas Intermediate and the Dubai Fateh"
+            "description": "Crude Oil (petroleum), Price index, 2016 = 100, simple average of three spot prices; Dated Brent, West Texas Intermediate, and the Dubai Fateh (IMF series POILAPSP)"
           },
           {
             "name": "Crude Oil - petroleum - Dated Brent light blend",
             "type": "number",
-            "description": "Dated Brent, light blend 38 API, USD per barrel"
+            "description": "Crude Oil (petroleum), Dated Brent, light blend 38 API, fob U.K., US$ per barrel (IMF series POILBRE)"
           },
           {
             "name": "Oil Dubai",
             "type": "number",
-            "description": "Dubai Fateh 32 API, USD per barrel"
+            "description": "Crude Oil (petroleum), Dubai Fateh Fateh 32 API, US$ per barrel (IMF series POILDUB)"
           },
           {
             "name": "Crude Oil petroleum - West Texas Intermediate 40 API",
             "type": "number",
-            "description": "West Texas Intermediate 40 API, USD per barrel"
+            "description": "Crude Oil (petroleum), West Texas Intermediate 40 API, Midland Texas, US$ per barrel (IMF series POILWTI)"
           },
           {
             "name": "Olive Oil",
             "type": "number",
-            "description": "Extra virgin less than 1% free fatty acid, USD per metric ton"
+            "description": "Olive Oil, extra virgin less than 1% free fatty acid, ex-tanker price U.K., US$ per metric ton (IMF series POLVOIL)"
           },
           {
             "name": "Oranges",
             "type": "number",
-            "description": "Miscellaneous oranges, USD per metric ton"
+            "description": "Generic 1st 'JO' Future, USD/lb (IMF series PORANG)"
           },
           {
             "name": "Palm oil",
             "type": "number",
-            "description": "Malaysia Palm Oil Futures (first contract forward) 4-5 percent FFA, USD per metric ton"
+            "description": "Palm oil, Malaysia Palm Oil Futures (first contract forward) 4-5 percent FFA, US$ per metric ton (IMF series PPOIL)"
           },
           {
-            "name": "Swine pork",
+            "name": "Swine - pork",
             "type": "number",
-            "description": "51-52% lean Hogs, US cents per pound."
+            "description": "Swine (pork), 51-52% lean Hogs, U.S. price, US cents per pound. (IMF series PPORK)"
           },
           {
             "name": "Poultry chicken",
             "type": "number",
-            "description": "Ready-to-cook, whole, iced, Georgia docks, US cents per pound"
+            "description": "Poultry (chicken), Whole bird spot price, Ready-to-cook, whole, iced, Georgia docks, US cents per pound (IMF series PPOULT)"
           },
           {
             "name": "Rice",
             "type": "number",
-            "description": "5 percent broken milled white rice, USD per metric ton"
+            "description": "Rice, 5 percent broken milled white rice, Thailand nominal price quote, US$ per metric ton (IMF series PRICENPQ)"
           },
           {
             "name": "Rubber",
             "type": "number",
-            "description": "Singapore Commodity Exchange, No. 3 Rubber Smoked Sheets, 1st contract, US cents per pound"
+            "description": "Rubber, Singapore Commodity Exchange, No. 3 Rubber Smoked Sheets, 1st contract, US cents per pound (IMF series PRUBB)"
           },
           {
             "name": "Fish salmon",
             "type": "number",
-            "description": "Farm Bred Norwegian Salmon, USD per kilogram"
+            "description": "Fish (salmon), Farm Bred Norwegian Salmon, export price, US$ per kilogram (IMF series PSALM)"
           },
           {
             "name": "Hard Sawnwood",
             "type": "number",
-            "description": "Dark Red Meranti, USD per cubic meter"
+            "description": "Hard Sawnwood, Dark Red Meranti, select and better quality, C&F U.K port, US$ per cubic meter (IMF series PSAWMAL)"
           },
           {
             "name": "Soft Sawnwood",
             "type": "number",
-            "description": "Average export price of Douglas Fir, USD per cubic meter"
+            "description": "Soft Sawnwood, average export price of Douglas Fir, U.S. Price, US$ per cubic meter (IMF series PSAWORE)"
           },
           {
             "name": "Shrimp",
             "type": "number",
-            "description": "Mexican origin, USD per kilogram "
+            "description": "Thailand Whiteleg Shrimp 70 Shrimps/Kg Spot Price (IMF series PSHRI)"
           },
           {
             "name": "Soybean Meal",
             "type": "number",
-            "description": "Chicago Soybean Meal Futures (first contract forward) Minimum 48 percent protein, USD per metric ton"
+            "description": "Soybean Meal, Chicago Soybean Meal Futures (first contract forward) Minimum 48 percent protein, US$ per metric ton (IMF series PSMEA)"
           },
           {
             "name": "Soybean Oil",
             "type": "number",
-            "description": "Chicago Soybean Oil Futures (first contract forward) exchange approved grades, USD per metric ton"
+            "description": "Soybean Oil, Chicago Soybean Oil Futures (first contract forward) exchange approved grades, US$ per metric ton (IMF series PSOIL)"
           },
           {
             "name": "Soybeans",
             "type": "number",
-            "description": "Chicago Soybean futures contract (first contract forward) No. 2 yellow and par, USD per metric ton"
-          },
-          {
-            "name": "Sugar European import price",
-            "type": "number",
-            "description": "CIF Europe, US cents per pound"
+            "description": "Soybeans, U.S. soybeans, Chicago Soybean futures contract (first contract forward) No. 2 yellow and par, US$ per metric ton (IMF series PSOYB)"
           },
           {
             "name": "Sugar Free Market",
             "type": "number",
-            "description": "Coffee Sugar and Cocoa Exchange (CSCE) contract no.11 nearest future position, US cents per pound"
+            "description": "Sugar, Free Market, Coffee Sugar and Cocoa Exchange (CSCE) contract no.11 nearest future position, US cents per pound (IMF series PSUGAISA)"
           },
           {
             "name": "Sugar US import price",
             "type": "number",
-            "description": "contract no.14 nearest futures position, US cents per pound (Footnote: No. 14 revised to No. 16)"
+            "description": "Sugar, U.S. import price, contract no.14 nearest futures position, US cents per pound (Footnote: No. 14 revised to No. 16) (IMF series PSUGAUSA)"
           },
           {
             "name": "Sunflower oil",
             "type": "number",
-            "description": "US export price from Gulf of Mexico, USD per metric ton"
+            "description": "Sunflower oil, Sunflower Oil, US export price from Gulf of Mexico, US$ per metric ton (IMF series PSUNO)"
           },
           {
             "name": "Tea",
             "type": "number",
-            "description": "Mombasa, Kenya, Auction Price, US cents per kilogram"
+            "description": "Tea, Mombasa, Kenya, Auction Price, US cents per kilogram, From July 1998,Kenya auctions, Best Pekoe Fannings. Prior, London auctions, c.i.f. U.K. warehouses (IMF series PTEA)"
           },
           {
             "name": "Tin",
             "type": "number",
-            "description": "Standard grade, USD per metric ton"
+            "description": "Tin, standard grade, LME spot price, US$ per metric ton (IMF series PTIN)"
           },
           {
             "name": "Uranium",
             "type": "number",
-            "description": "NUEXCO restriced price, USD per pound"
+            "description": "Uranium, NUEXCO, Restricted Price, Nuexco exchange spot, US$ per pound (IMF series PURAN)"
           },
           {
             "name": "Wheat",
             "type": "number",
-            "description": "No.1 Hard Red Winter ordinary protein Kansas City, USD per metric ton"
+            "description": "Wheat, No.1 Hard Red Winter, ordinary protein, Kansas City, US$ per metric ton (IMF series PWHEAMT)"
           },
           {
             "name": "Wool coarse",
             "type": "number",
-            "description": "23 micron, US cents per kilogram"
+            "description": "Wool, coarse, 23 micron, Australian Wool Exchange spot quote, US cents per kilogram (IMF series PWOOLC)"
           },
           {
             "name": "Wool fine",
             "type": "number",
-            "description": "19 micron, US cents per kilogram"
+            "description": "Wool, fine, 19 micron, Australian Wool Exchange spot quote, US cents per kilogram (IMF series PWOOLF)"
           },
           {
             "name": "Zinc",
             "type": "number",
-            "description": "High grade 98% pure, USD per metric ton"
+            "description": "Zinc, high grade 98% pure, US$ per metric ton (IMF series PZINC)"
           }
         ]
       }

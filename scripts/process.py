@@ -129,10 +129,106 @@ def process_data(input_file, output_file):
             csvwriter.writerow(csv_row)
 
 
-def process(data_src, archive_file, output_file):
+# Columns of commodity-prices_v2.csv and the IMF series behind each: (column, IMF code, data type).
+# Picked by code, not position: the IMF workbook gains columns over time (2026 had 96),
+# and a positional copy shifted every column after the first.
+V2_COLUMNS = [
+    ("All Commodity Price Index", "PALLFNF", "Index"),
+    ("Non-Fuel Price Index", "PNFUEL", "Index"),
+    ("Food and Beverage Price Index", "PFANDB", "Index"),
+    ("Food Price Index", "PFOOD", "Index"),
+    ("Beverage Price Index", "PBEVE", "Index"),
+    ("Industrial Inputs Price Index", "PINDU", "Index"),
+    ("Agricultural Raw Materials Index", "PRAWM", "Index"),
+    ("Metals Price Index", "PMETA", "Index"),
+    ("Fuel Energy Index", "PNRG", "Index"),
+    ("Crude Oil petroleum", "POILAPSP", "Index"),
+    ("Aluminum", "PALUM", "USD"),
+    ("Bananas", "PBANSOP", "USD"),
+    ("Barley", "PBARL", "USD"),
+    ("Beef", "PBEEF", "USD"),
+    ("Coal", "PCOALAU", "USD"),
+    ("Cocoa beans", "PCOCO", "USD"),
+    ("Coffee Other Mild Arabicas", "PCOFFOTM", "USD"),
+    ("Coffee Robusta", "PCOFFROB", "USD"),
+    ("Rapeseed oil", "PROIL", "USD"),
+    ("Copper", "PCOPP", "USD"),
+    ("Cotton", "PCOTTIND", "USD"),
+    ("Fishmeal", "PFSHMEAL", "USD"),
+    ("Groundnuts peanuts", "PGNUTS", "USD"),
+    ("Hides", "PHIDE", "USD"),
+    ("China import Iron Ore Fines 62% FE spot", "PIORECR", "USD"),
+    ("Lamb", "PLAMB", "USD"),
+    ("Lead", "PLEAD", "USD"),
+    ("Soft Logs", "PLOGORE", "USD"),
+    ("Hard Logs", "PLOGSK", "USD"),
+    ("Maize corn", "PMAIZMT", "USD"),
+    ("Natural Gas - Netherlands TTF", "PNGASEU", "USD"),
+    ("Natural Gas - Indonesian Liquefied Natural Gas in Japan", "PNGASJP", "USD"),
+    ("Natural Gas - Spot price at the Henry Hub terminal in Louisiana", "PNGASUS", "USD"),
+    ("Nickel", "PNICK", "USD"),
+    ("Crude Oil - petroleum-simple average of three spot prices", "POILAPSP", "USD"),
+    ("Crude Oil - petroleum - Dated Brent light blend", "POILBRE", "USD"),
+    ("Oil Dubai", "POILDUB", "USD"),
+    ("Crude Oil petroleum - West Texas Intermediate 40 API", "POILWTI", "USD"),
+    ("Olive Oil", "POLVOIL", "USD"),
+    ("Oranges", "PORANG", "USD"),
+    ("Palm oil", "PPOIL", "USD"),
+    ("Swine - pork", "PPORK", "USD"),
+    ("Poultry chicken", "PPOULT", "USD"),
+    ("Rice", "PRICENPQ", "USD"),
+    ("Rubber", "PRUBB", "USD"),
+    ("Fish salmon", "PSALM", "USD"),
+    ("Hard Sawnwood", "PSAWMAL", "USD"),
+    ("Soft Sawnwood", "PSAWORE", "USD"),
+    ("Shrimp", "PSHRI", "USD"),
+    ("Soybean Meal", "PSMEA", "USD"),
+    ("Soybean Oil", "PSOIL", "USD"),
+    ("Soybeans", "PSOYB", "USD"),
+    ("Sugar Free Market", "PSUGAISA", "USD"),
+    ("Sugar US import price", "PSUGAUSA", "USD"),
+    ("Sunflower oil", "PSUNO", "USD"),
+    ("Tea", "PTEA", "USD"),
+    ("Tin", "PTIN", "USD"),
+    ("Uranium", "PURAN", "USD"),
+    ("Wheat", "PWHEAMT", "USD"),
+    ("Wool coarse", "PWOOLC", "USD"),
+    ("Wool fine", "PWOOLF", "USD"),
+    ("Zinc", "PZINC", "USD"),
+]
+
+
+def process_data_v2(input_file, output_file):
+    """Writes the V2_COLUMNS series from the IMF workbook (row 1 codes, row 3 data types)."""
+    raw = pd.read_excel(f"archive/{input_file}", sheet_name=0, header=None)
+    codes = [str(c).strip() for c in raw.iloc[0]]
+    types = [str(t).strip() for t in raw.iloc[2]]
+    index = {}
+    for i, (code, kind) in enumerate(zip(codes, types)):
+        index.setdefault((code, kind), i)
+    missing = [(c, k) for _, c, k in V2_COLUMNS if (c, k) not in index]
+    if missing:
+        raise ValueError(f"IMF workbook lacks series {missing}")
+    cols = [index[(c, k)] for _, c, k in V2_COLUMNS]
+    rows = []
+    for _, row in raw.iloc[4:].iterrows():
+        parsed_date = parse_period(row.iloc[0])
+        if not parsed_date:
+            continue
+        values = ["" if pd.isna(row.iloc[i]) else row.iloc[i] for i in cols]
+        rows.append([parsed_date] + values)
+    if len(rows) < 500:
+        raise ValueError(f"only {len(rows)} months in the IMF workbook")
+    with open(f"data/{output_file}", "w", newline="") as csv_file:
+        csvwriter = csv.writer(csv_file)
+        csvwriter.writerow(["Date"] + [name for name, _, _ in V2_COLUMNS])
+        csvwriter.writerows(rows)
+
+
+def process(data_src, archive_file, output_file, parse=process_data):
     try:
         retrieve(data_src, archive_file)
-        process_data(archive_file, output_file)
+        parse(archive_file, output_file)
     except Exception as exc:
         print(f"Failed processing {archive_file} from {data_src}: {exc}")
 
@@ -140,4 +236,4 @@ def process(data_src, archive_file, output_file):
 if __name__ == "__main__":
     setup()
     process(source, "external-data.xls", "commodity-prices.csv")
-    process(source2, "external-data-v2.xlsx", "commodity-prices_v2.csv")
+    process(source2, "external-data-v2.xlsx", "commodity-prices_v2.csv", process_data_v2)

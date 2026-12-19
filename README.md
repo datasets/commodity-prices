@@ -6,8 +6,10 @@ World commodity prices in August 2026 were about twice their 2016 level, up a qu
 
 ## Data
 
-Dataset contains Monthly prices for 53 commodities and 10 indexes, starting from 1980 to 2016, Last updated on march 17, 2016. 
-The reference year for indexes are 2005 (meaning the value of indexes are 100 and all other values are relative to that year).
+- `data/commodity-prices_v2.csv`: the current file. Monthly, January 1980 to the IMF's latest month: 9 price indices (2016 = 100), the crude oil price index, and prices in US dollars for 52 commodities. Each column's description in `datapackage.json` gives the IMF series code, the exact market and the unit.
+- `data/commodity-prices.csv`: the IMF's earlier file, February 1980 to June 2017, with indices based on 2005 = 100. No longer updated.
+
+Fixed 19 Dec 2026: the IMF workbook had gained columns, and the copy had been written by position, so every column after the first held the wrong series (for example, "Non-Fuel Price Index" held the all-commodities-except-gold index). Columns are now picked by IMF series code. Two columns changed: the European natural gas price is now the Netherlands TTF price (IMF replaced the Russian border price in Germany under the same code), and the European sugar import price is gone (no longer in the IMF file).
 
 ### License
 
