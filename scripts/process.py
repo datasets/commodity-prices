@@ -11,6 +11,10 @@ import pandas as pd
 source = "http://www.imf.org/external/np/res/commod/External_Data.xls"
 source2 = "https://www.imf.org/-/media/files/research/commodityprices/monthly/external-data.xlsx"
 USER_AGENT = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
+# The IMF data API (SDMX 3.0, dataflow PCPS) is updated before the workbook: in Dec 2026
+# the workbook ended at Aug 2026 (a preliminary month) while the API ran to Nov.
+API = "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/*?c%5BTIME_PERIOD%5D=ge:{start}"
+API_MONTHS = 24  # recent months taken from the API, where it has them
 
 
 def setup():
@@ -219,10 +223,41 @@ def process_data_v2(input_file, output_file):
         rows.append([parsed_date] + values)
     if len(rows) < 500:
         raise ValueError(f"only {len(rows)} months in the IMF workbook")
+    rows = overlay_api(rows)
     with open(f"data/{output_file}", "w", newline="") as csv_file:
         csvwriter = csv.writer(csv_file)
         csvwriter.writerow(["Date"] + [name for name, _, _ in V2_COLUMNS])
         csvwriter.writerows(rows)
+
+
+def overlay_api(rows):
+    """Replaces the last API_MONTHS months with the IMF API's latest figures, and adds newer months.
+
+    API values win where the API has them; workbook values fill the rest. Raises if the
+    API can't be read, so a refresh never silently mixes in fewer months than before.
+    """
+    last = rows[-1][0]
+    first = datetime.date(last.year - API_MONTHS // 12, last.month, 1)
+    req = request.Request(API.format(start=f"{first:%Y-%m}"), headers={
+        "User-Agent": USER_AGENT, "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"})
+    with request.urlopen(req, timeout=120) as resp:
+        text = resp.read().decode("utf-8")
+    api = {}
+    for r in csv.DictReader(text.splitlines()):
+        if r.get("COUNTRY") != "G001" or r.get("FREQUENCY") != "M" or not r.get("OBS_VALUE"):
+            continue
+        year, month = r["TIME_PERIOD"].split("-M")
+        kind = {"INDEX": "Index", "USD": "USD"}.get(r["DATA_TRANSFORMATION"])
+        if kind:
+            api[(r["INDICATOR"], kind, datetime.date(int(year), int(month), 1))] = float(r["OBS_VALUE"])
+    months = sorted({k[2] for k in api if (k[0], k[1]) == ("PALLFNF", "Index")})
+    if not months or months[-1] < last:
+        raise ValueError(f"IMF API ends at {months[-1] if months else 'nothing'}, before the workbook's {last}")
+    by_month = {row[0]: row for row in rows}
+    for m in months:
+        old = by_month.get(m, [m] + [""] * len(V2_COLUMNS))
+        by_month[m] = [m] + [api.get((code, kind, m), old[i + 1]) for i, (_, code, kind) in enumerate(V2_COLUMNS)]
+    return [by_month[m] for m in sorted(by_month)]
 
 
 def process(data_src, archive_file, output_file, parse=process_data, required=False):
