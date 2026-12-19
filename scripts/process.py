@@ -230,6 +230,16 @@ def process_data_v2(input_file, output_file):
         csvwriter.writerows(rows)
 
 
+def previous_last_month():
+    """Latest month in the committed commodity-prices_v2.csv, or None."""
+    try:
+        with open("data/commodity-prices_v2.csv", newline="") as f:
+            dates = [row[0] for row in csv.reader(f)][1:]
+        return datetime.date.fromisoformat(max(dates)) if dates else None
+    except (OSError, ValueError):
+        return None
+
+
 def overlay_api(rows):
     """Replaces the last API_MONTHS months with the IMF API's latest figures, and adds newer months.
 
@@ -237,7 +247,8 @@ def overlay_api(rows):
     API can't be read, so a refresh never silently mixes in fewer months than before.
     """
     last = rows[-1][0]
-    first = datetime.date(last.year - API_MONTHS // 12, last.month, 1)
+    n = last.year * 12 + last.month - 1 - (API_MONTHS - 1)  # API_MONTHS months up to the workbook's last
+    first = datetime.date(n // 12, n % 12 + 1, 1)
     req = request.Request(API.format(start=f"{first:%Y-%m}"), headers={
         "User-Agent": USER_AGENT, "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"})
     with request.urlopen(req, timeout=120) as resp:
@@ -249,10 +260,20 @@ def overlay_api(rows):
         year, month = r["TIME_PERIOD"].split("-M")
         kind = {"INDEX": "Index", "USD": "USD"}.get(r["DATA_TRANSFORMATION"])
         if kind:
-            api[(r["INDICATOR"], kind, datetime.date(int(year), int(month), 1))] = float(r["OBS_VALUE"])
-    months = sorted({k[2] for k in api if (k[0], k[1]) == ("PALLFNF", "Index")})
+            key = (r["INDICATOR"], kind, datetime.date(int(year), int(month), 1))
+            value = float(r["OBS_VALUE"])
+            if key in api and api[key] != value:
+                raise ValueError(f"IMF API gives two values for {key}: {api[key]} and {value}")
+            api[key] = value
+    wanted = [(code, kind) for _, code, kind in V2_COLUMNS]
+    # A month counts only when the API has nearly every series for it, so a partial
+    # response can't add a half-empty month or overwrite a full one with blanks.
+    months = sorted({k[2] for k in api if sum((c, t, k[2]) in api for c, t in wanted) >= 0.9 * len(wanted)})
     if not months or months[-1] < last:
         raise ValueError(f"IMF API ends at {months[-1] if months else 'nothing'}, before the workbook's {last}")
+    published = previous_last_month()
+    if published and months[-1] < published:
+        raise ValueError(f"IMF API ends at {months[-1]}, before the published file's {published}")
     by_month = {row[0]: row for row in rows}
     for m in months:
         old = by_month.get(m, [m] + [""] * len(V2_COLUMNS))
