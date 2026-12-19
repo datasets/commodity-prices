@@ -1,7 +1,6 @@
 {
   "name": "commodity-prices",
   "title": "Global Commodity Prices",
-  "descriptions": "Monthly prices of most commodities from 1980 to 2016 years",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -539,7 +538,7 @@
           {
             "name": "Crude Oil - petroleum-simple average of three spot prices",
             "type": "number",
-            "description": "Crude Oil (petroleum), Price index, 2016 = 100, simple average of three spot prices; Dated Brent, West Texas Intermediate, and the Dubai Fateh (IMF series POILAPSP)"
+            "description": "Crude Oil (petroleum), simple average of three spot prices: Dated Brent, West Texas Intermediate and Dubai Fateh, US$ per barrel (IMF series POILAPSP)"
           },
           {
             "name": "Crude Oil - petroleum - Dated Brent light blend",

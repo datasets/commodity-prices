@@ -225,15 +225,17 @@ def process_data_v2(input_file, output_file):
         csvwriter.writerows(rows)
 
 
-def process(data_src, archive_file, output_file, parse=process_data):
+def process(data_src, archive_file, output_file, parse=process_data, required=False):
     try:
         retrieve(data_src, archive_file)
         parse(archive_file, output_file)
     except Exception as exc:
         print(f"Failed processing {archive_file} from {data_src}: {exc}")
+        if required:  # the current file: fail the job so a broken refresh is seen
+            raise
 
 
 if __name__ == "__main__":
     setup()
     process(source, "external-data.xls", "commodity-prices.csv")
-    process(source2, "external-data-v2.xlsx", "commodity-prices_v2.csv", process_data_v2)
+    process(source2, "external-data-v2.xlsx", "commodity-prices_v2.csv", process_data_v2, required=True)
