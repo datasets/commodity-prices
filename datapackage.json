@@ -485,7 +485,7 @@
             "description": "Heavy native US steers, US cents per pound"
           },
           {
-            "name": "China import Iron Ore",
+            "name": "China import Iron Ore Fines 62% FE spot",
             "type": "number",
             "description": "CFR Tianjin port, USD per metric ton"
           },
@@ -500,7 +500,7 @@
             "description": "99.97% pure, USD per metric ton"
           },
           {
-            "name": "LeadSoft Logs",
+            "name": "Soft Logs",
             "type": "number",
             "description": "Average Export price from the U.S. for Douglas Fir, USD per cubic meter"
           },
@@ -570,7 +570,7 @@
             "description": "Malaysia Palm Oil Futures (first contract forward) 4-5 percent FFA, USD per metric ton"
           },
           {
-            "name": "Swine pork",
+            "name": "Swine - pork",
             "type": "number",
             "description": "51-52% lean Hogs, US cents per pound."
           },
@@ -635,7 +635,7 @@
             "description": "Coffee Sugar and Cocoa Exchange (CSCE) contract no.11 nearest future position, US cents per pound"
           },
           {
-            "name": "Sugar US import price",
+            "name": "Sugar U.S. import price",
             "type": "number",
             "description": "contract no.14 nearest futures position, US cents per pound (Footnote: No. 14 revised to No. 16)"
           },
