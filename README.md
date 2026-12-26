@@ -2,8 +2,6 @@
 
 World commodity prices in November 2026 were about twice their 2016 level, up a quarter in a year and not far below their 2022 peak. Monthly prices and price indices for more than 50 commodities, from oil and wheat to copper and coffee, since 1980, from the [International Monetary Fund (IMF)](https://www.imf.org).
 
-**All rights are reserved**
-
 ## Data
 
 - `data/commodity-prices_v2.csv`: the current file. Monthly, January 1980 to the IMF's latest month (the last two years from the IMF's data API, which is updated before its workbook): 9 price indices (2016 = 100), the crude oil price index, and prices for 52 commodities in US dollars or cents. Each column's description in `datapackage.json` gives the IMF series code, the exact market and the unit.
@@ -11,13 +9,8 @@ World commodity prices in November 2026 were about twice their 2016 level, up a 
 
 Fixed 19 Dec 2026: the IMF workbook had gained columns, and the copy had been written by position, so every column after the first held the wrong series (for example, "Non-Fuel Price Index" held the all-commodities-except-gold index). Columns are now picked by IMF series code. Two columns changed: the European natural gas price is now the Netherlands TTF price (IMF replaced the Russian border price in Germany under the same code), and the European sugar import price is gone (no longer in the IMF file).
 
-### License
+## Source and licence
 
-The IMF grants permission to visit its Sites and to download and copy information,
-documents, and materials from the Sites for personal, noncommercial usage only,
-without any right to resell or redistribute or to compile or create derivative works,
-subject to these Terms and Conditions of Usage and also subject to more specific
-restrictions that may apply to particular information within the Sites.
-Any rights not expressly granted herein are reserved.
+Source: International Monetary Fund, [Primary Commodity Prices](https://www.imf.org/en/Research/commodity-prices).
 
-For more information please visit: [Copyright and Usage](http://www.imf.org/external/terms.htm).
+The IMF's [special terms for statistical data](https://www.imf.org/en/About/copyright-and-terms) let you download, copy, adapt, publish and share the figures if you credit the IMF and say what you changed. For commercial reuse, ask the IMF first (copyright@imf.org).
