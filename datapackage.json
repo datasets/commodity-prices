@@ -778,25 +778,10 @@
             "textAnchor": "end",
             "dx": -8,
             "dy": -2
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "Date": "2026-11-01",
-                "v": 208.5,
-                "label": "Nov 2026: 209"
-              }
-            ],
-            "x": "Date",
-            "y": "v",
-            "text": "label",
-            "textAnchor": "end",
-            "dx": -6,
-            "dy": -22
           }
         ]
-      }
+      },
+      "description": "IMF index of all commodities, monthly, 2016 = 100. It stood at 209 in November 2026, against a 2022 peak of 242."
     }
   ],
   "upkeep": {
