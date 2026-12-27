@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/commodity-prices"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-A pound of cotton cost 90 cents in November 2026, almost exactly what it cost in January 1980. Copper cost five times as much. Monthly prices and price indices for more than 50 commodities, from oil and wheat to copper and coffee, since 1980, from the [International Monetary Fund (IMF)](https://www.imf.org).
+A pound of cotton cost 90 cents in November 2026, almost exactly what it cost in January 1980. Copper cost five times what it did then. Monthly prices and price indices for more than 50 commodities, from oil and wheat to copper and coffee, since 1980, from the [International Monetary Fund (IMF)](https://www.imf.org).
 
 ## Data
 
